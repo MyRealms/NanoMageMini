@@ -1,0 +1,318 @@
+﻿.mini-backdrop-login {
+  background:
+    radial-gradient(circle at top left, rgba(66, 119, 166, 0.22), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(175, 195, 214, 0.32), transparent 30%),
+    linear-gradient(135deg, #f4f1e7 0%, #ebe6d8 46%, #d8e1e8 100%);
+}
+
+.mini-emoji-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.74;
+}
+
+.mini-emoji {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin-left: -44px;
+  margin-top: -44px;
+  font-size: 58px;
+  filter: drop-shadow(0 8px 18px rgba(17, 24, 39, 0.08));
+}
+
+.mini-emoji-inner {
+  width: 72px;
+  height: 72px;
+  margin-left: -36px;
+  margin-top: -36px;
+  font-size: 48px;
+}
+
+body.mini-booting .mini-login-brand-outside,
+body.mini-booting .mini-login-card-macos {
+  opacity: 0;
+  animation: none;
+  transform: none;
+}
+
+.mini-login-stage {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 48px;
+}
+
+.mini-login-stack {
+  position: relative;
+  width: min(500px, calc(100vw - 48px));
+}
+
+.mini-login-brand-outside {
+  margin-bottom: 14px;
+  padding-left: 2px;
+  text-align: left;
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-family: var(--mini-font-display);
+  color: var(--mini-ink);
+  opacity: 0;
+  animation: mini-brand-fade-in 520ms ease-out 140ms forwards;
+}
+
+.mini-login-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  box-shadow: 0 12px 38px rgba(15, 23, 42, 0.22);
+}
+
+.mini-login-card-macos {
+  min-height: 320px;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  opacity: 0;
+  transform: translateY(96px) scale(0.96);
+  animation: mini-login-window-pop 780ms cubic-bezier(.2,.9,.25,1) 40ms forwards;
+}
+
+.mini-login-windowbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 18px 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.mini-login-pathbar {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #d7dde7;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #1f2937;
+  font-size: 12px;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.mini-window-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.mini-window-dots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(17, 24, 39, 0.1);
+}
+
+.mini-window-dots span:nth-child(1) { background: #ef6b5d; }
+.mini-window-dots span:nth-child(2) { background: #f0bc4e; }
+.mini-window-dots span:nth-child(3) { background: #61c454; }
+
+.mini-login-body {
+  display: grid;
+  gap: 20px;
+  padding: 24px;
+}
+
+.mini-login-body-macos {
+  padding: 22px 24px 20px;
+}
+
+.mini-form {
+  display: grid;
+  gap: 12px;
+  height: 100%;
+}
+
+.mini-login-fields {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}
+
+.mini-login-fields-full {
+  width: min(100%, 300px);
+  margin: 0 auto;
+  grid-template-rows: auto auto auto;
+}
+
+.mini-login-helper {
+  padding: 0 0 2px;
+  color: var(--mini-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.hidden {
+  display: none !important;
+}
+
+body.mini-login-transitioning .mini-login-stack {
+  opacity: 0;
+  transform: scale(0.985);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+body.mini-login-transitioning .mini-login-card-macos,
+body.mini-login-transitioning .mini-login-brand-outside {
+  animation: none !important;
+}
+
+.mini-login-error {
+  padding: 10px 12px;
+  border: 1px solid #f3c7c3;
+  background: #fff5f4;
+  color: #8a2d25;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mini-input-block {
+  display: grid;
+  gap: 6px;
+}
+
+.mini-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mini-muted);
+}
+
+.mini-input {
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: var(--mini-ink);
+  outline: none;
+}
+
+.mini-input:focus {
+  border-color: rgba(47, 95, 138, 0.45);
+  box-shadow: 0 0 0 4px rgba(47, 95, 138, 0.1);
+}
+
+.mini-login-actions {
+  display: grid;
+  gap: 12px;
+}
+
+.mini-login-actions-bottom {
+  align-content: start;
+  padding-top: 6px;
+}
+
+.mini-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
+  background: var(--mini-accent);
+  color: white;
+  text-decoration: none;
+  box-shadow: 0 12px 24px rgba(47, 95, 138, 0.18);
+}
+
+.mini-primary-btn:hover {
+  transform: translateY(-1px);
+}
+
+.mini-login-submit {
+  width: 100%;
+  min-height: 42px;
+  border-radius: 6px;
+}
+
+@keyframes mini-login-window-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(96px) scale(0.96);
+  }
+
+  62% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mini-brand-fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mini-login-brand-outside,
+  .mini-login-card-macos {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .mini-login-stage {
+    padding: 20px;
+  }
+
+  .mini-login-stack {
+    width: min(420px, calc(100vw - 24px));
+  }
+
+  .mini-login-brand-outside {
+    margin-bottom: 12px;
+    font-size: 36px;
+  }
+
+  .mini-login-card-macos {
+    min-height: auto;
+  }
+
+  .mini-emoji-field {
+    opacity: 0.5;
+  }
+
+  .mini-emoji {
+    width: 60px;
+    height: 60px;
+    margin-left: -30px;
+    margin-top: -30px;
+    font-size: 40px;
+  }
+
+  .mini-emoji-inner {
+    width: 50px;
+    height: 50px;
+    margin-left: -25px;
+    margin-top: -25px;
+    font-size: 34px;
+  }
+}
+

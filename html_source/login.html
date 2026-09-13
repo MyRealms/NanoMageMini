@@ -1,0 +1,56 @@
+﻿<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NanoMage Mini - Giriş</title>
+  <link rel="stylesheet" href="./css/mini_base.css" />
+  <link rel="stylesheet" href="./css/mini_login.css" />
+  <script src="./js/mini_shared.js" defer></script>
+  <script src="./js/mini_login.js" defer></script>
+</head>
+<body class="mini-shell mini-login-shell mini-booting" data-page="login">
+  <div class="mini-backdrop mini-backdrop-login"></div>
+  <div class="mini-emoji-field" id="mini-emoji-field" aria-hidden="true"></div>
+  <div class="mini-loader" aria-hidden="true">
+    <div class="mini-loader-spinner">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <main class="mini-login-stage">
+    <div class="mini-login-stack">
+      <div class="mini-login-brand-outside">NanoMage</div>
+      <section class="mini-login-card mini-login-card-macos">
+        <div class="mini-login-windowbar">
+          <div class="mini-login-pathbar">Lütfen Giriş Yapın.</div>
+          <div class="mini-window-dots">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="mini-login-body mini-login-body-macos">
+          <form class="mini-form" id="mini-login-form">
+            <div class="mini-login-fields mini-login-fields-full">
+              <div class="mini-input-block">
+                <label class="mini-label" for="mini-username">Kullanıcı Adı:</label>
+                <input id="mini-username" class="mini-input" type="text" placeholder="buyucu_dede" autocomplete="username" />
+              </div>
+
+              <div class="mini-input-block">
+                <label class="mini-label" for="mini-password">Sifre:</label>
+                <input id="mini-password" class="mini-input" type="password" placeholder="••••••••••••" autocomplete="current-password" />
+              </div>
+
+              <div class="mini-login-actions mini-login-actions-bottom">
+                <button class="mini-primary-btn mini-login-submit" type="submit">Giriş Yap</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

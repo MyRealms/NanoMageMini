@@ -1,0 +1,115 @@
+﻿:root {
+  --mini-bg: #f1efe8;
+  --mini-ink: #1c2230;
+  --mini-muted: rgba(28, 34, 48, 0.68);
+  --mini-line: rgba(28, 34, 48, 0.12);
+  --mini-panel: rgba(255, 252, 246, 0.88);
+  --mini-panel-strong: rgba(255, 252, 246, 0.96);
+  --mini-accent: #2f5f8a;
+  --mini-accent-soft: #dce8f3;
+  --mini-shadow: 0 24px 80px rgba(17, 24, 39, 0.14);
+  --mini-radius: 22px;
+  --mini-radius-sm: 14px;
+  --mini-font-ui: "Segoe UI", "Trebuchet MS", sans-serif;
+  --mini-font-display: "Georgia", "Times New Roman", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--mini-font-ui);
+  color: var(--mini-ink);
+  background: var(--mini-bg);
+}
+
+button,
+a,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+}
+
+.mini-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.mini-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mini-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.mini-loader-spinner {
+  position: relative;
+  width: 42px;
+  height: 42px;
+}
+
+.mini-loader-spinner span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 12px;
+  margin-left: -2px;
+  margin-top: -18px;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.72);
+  transform-origin: 50% 18px;
+  animation: mini-loader-spin 1s linear infinite;
+}
+
+.mini-loader-spinner span:nth-child(1) { transform: rotate(0deg); animation-delay: -0.916s; }
+.mini-loader-spinner span:nth-child(2) { transform: rotate(30deg); animation-delay: -0.833s; }
+.mini-loader-spinner span:nth-child(3) { transform: rotate(60deg); animation-delay: -0.75s; }
+.mini-loader-spinner span:nth-child(4) { transform: rotate(90deg); animation-delay: -0.666s; }
+.mini-loader-spinner span:nth-child(5) { transform: rotate(120deg); animation-delay: -0.583s; }
+.mini-loader-spinner span:nth-child(6) { transform: rotate(150deg); animation-delay: -0.5s; }
+.mini-loader-spinner span:nth-child(7) { transform: rotate(180deg); animation-delay: -0.416s; }
+.mini-loader-spinner span:nth-child(8) { transform: rotate(210deg); animation-delay: -0.333s; }
+.mini-loader-spinner span:nth-child(9) { transform: rotate(240deg); animation-delay: -0.25s; }
+.mini-loader-spinner span:nth-child(10) { transform: rotate(270deg); animation-delay: -0.166s; }
+.mini-loader-spinner span:nth-child(11) { transform: rotate(300deg); animation-delay: -0.083s; }
+.mini-loader-spinner span:nth-child(12) { transform: rotate(330deg); animation-delay: 0s; }
+
+body.mini-booting .mini-loader {
+  opacity: 1;
+}
+
+@keyframes mini-loader-spin {
+  0%,
+  39%,
+  100% {
+    opacity: 0.16;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}

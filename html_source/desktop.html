@@ -1,0 +1,68 @@
+﻿<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NanoMage Mini - Masaüstü</title>
+  <link rel="stylesheet" href="./css/mini_base.css" />
+  <link rel="stylesheet" href="./css/mini_desktop.css" />
+  <script src="./js/mini_shared.js" defer></script>
+  <script src="./js/mini_desktop.js" defer></script>
+</head>
+<body class="mini-shell mini-desktop-shell mini-booting" data-page="desktop">
+  <div class="mini-backdrop mini-backdrop-desktop"></div>
+  <div class="mini-loader" aria-hidden="true">
+    <div class="mini-loader-spinner">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <main id="desktop" class="desktop mini-desktop-surface">
+    <div id="desktop-icons" class="icons" aria-label="Masaüstü">
+      <button class="icon" type="button" data-app="explorer">
+        <span class="glyph" aria-hidden="true">📁</span>
+        <span class="label">Dosyalar</span>
+      </button>
+      <button class="icon" type="button" data-app="notes">
+        <span class="glyph" aria-hidden="true">📝</span>
+        <span class="label">Notlar</span>
+      </button>
+      <button class="icon" type="button" data-app="settings">
+        <span class="glyph" aria-hidden="true">⚙️</span>
+        <span class="label">Ayarlar</span>
+      </button>
+      <button class="icon" type="button" data-app="trash">
+        <span class="glyph" aria-hidden="true">🗑️</span>
+        <span class="label">Çöp Kutusu</span>
+      </button>
+    </div>
+
+    <div id="taskbar" class="taskbar">
+      <div id="taskbar-windows" class="taskbar-windows"></div>
+    </div>
+  </main>
+
+  <template id="window-template">
+    <section class="window explorer-window hidden">
+      <div class="titlebar">
+        <div class="title">
+          <span class="title-ico" data-role="title-ico" aria-hidden="true">📁</span>
+          <span class="title-text" data-role="title-text">Masaüstüm</span>
+        </div>
+        <div class="titlebar-actions">
+          <button class="win-save-btn hidden" data-action="save" type="button" title="Kaydet">Kaydet</button>
+          <button class="win-btn win-btn-min" data-action="minimize" type="button" title="Küçült">_</button>
+          <button class="win-btn win-btn-max" data-action="maximize" type="button" title="Büyüt">+</button>
+          <button class="win-btn win-btn-close" data-action="close" type="button" title="Kapat">X</button>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="list" data-role="list"></div>
+      </div>
+    </section>
+  </template>
+</body>
+</html>
+
